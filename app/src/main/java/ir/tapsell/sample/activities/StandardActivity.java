@@ -5,8 +5,9 @@ import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import ir.tapsell.sample.BuildConfig;
 import ir.tapsell.sample.R;
+import ir.tapsell.sample.model.ZoneType;
+import ir.tapsell.sample.utils.ZoneSpinner;
 import ir.tapsell.sdk.bannerads.TapsellBannerType;
 import ir.tapsell.sdk.bannerads.TapsellBannerView;
 import ir.tapsell.sdk.bannerads.TapsellBannerViewEventListener;
@@ -15,11 +16,14 @@ public class StandardActivity extends AppCompatActivity {
 
     private static final String TAG = "StandardActivity";
     private TapsellBannerView tapsellBannerView;
+    private ZoneSpinner zoneSpinner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_standard);
+
+        zoneSpinner = new ZoneSpinner(this, ZoneType.BANNER);
 
         tapsellBannerView = findViewById(R.id.bannerView);
         tapsellBannerView.setEventListener(new TapsellBannerViewEventListener() {
@@ -59,7 +63,8 @@ public class StandardActivity extends AppCompatActivity {
             }
         });
 
-        tapsellBannerView.loadAd(StandardActivity.this, BuildConfig.TAPSELL_STANDARD_BANNER, TapsellBannerType.BANNER_320x50);
+        zoneSpinner.setOnZoneSelectedListener(zone ->
+                tapsellBannerView.loadAd(StandardActivity.this, zone.id, TapsellBannerType.BANNER_320x50));
     }
 
     @Override

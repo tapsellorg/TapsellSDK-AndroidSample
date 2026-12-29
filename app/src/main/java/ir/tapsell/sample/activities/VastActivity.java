@@ -13,8 +13,9 @@ import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import androidx.media3.ui.PlayerView;
 
-import ir.tapsell.sample.BuildConfig;
 import ir.tapsell.sample.R;
+import ir.tapsell.sample.model.ZoneType;
+import ir.tapsell.sample.utils.ZoneSpinner;
 import ir.tapsell.sdk.Tapsell;
 import ir.tapsell.sdk.preroll.TapsellPrerollAd;
 import ir.tapsell.sdk.preroll.TapsellPrerollAdsLoaderListener;
@@ -30,11 +31,14 @@ public class VastActivity extends AppCompatActivity {
     private PlayerView playerView;
     private ExoPlayer exoPlayer;
     private TextView tvLog;
+    private ZoneSpinner zoneSpinner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vast);
+
+        zoneSpinner = new ZoneSpinner(this, ZoneType.PRE_ROLL);
 
         ViewGroup adUiContainer = findViewById(R.id.video_player_container);
         ViewGroup companionContainer = findViewById(R.id.companion_ad_slot);
@@ -98,7 +102,7 @@ public class VastActivity extends AppCompatActivity {
     private void requestAd() {
         tvLog.setText("");
         Uri contentUri = Uri.parse(SAMPLE_VIDEO_URL);
-        Uri adTagUri = Uri.parse(Tapsell.getVastTag(BuildConfig.TAPSELL_VAST));
+        Uri adTagUri = Uri.parse(Tapsell.getVastTag(zoneSpinner.selectedZone().id));
 
         MediaItem.AdsConfiguration adsConfiguration = new MediaItem.AdsConfiguration.Builder(adTagUri).build();
         MediaItem mediaItem = new MediaItem.Builder().setUri(contentUri).setAdsConfiguration(adsConfiguration).build();

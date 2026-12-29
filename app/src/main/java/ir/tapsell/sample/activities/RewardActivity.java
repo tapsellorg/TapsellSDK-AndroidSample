@@ -8,9 +8,10 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import ir.tapsell.sample.BuildConfig;
 import ir.tapsell.sample.R;
+import ir.tapsell.sample.model.ZoneType;
 import ir.tapsell.sample.utils.Tools;
+import ir.tapsell.sample.utils.ZoneSpinner;
 import ir.tapsell.sdk.Tapsell;
 import ir.tapsell.sdk.TapsellAdRequestListener;
 import ir.tapsell.sdk.TapsellAdRequestOptions;
@@ -23,6 +24,7 @@ public class RewardActivity extends AppCompatActivity implements View.OnClickLis
     private TextView tvLog;
     private String adId;
     private String zoneId;
+    private ZoneSpinner zoneSpinner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +34,8 @@ public class RewardActivity extends AppCompatActivity implements View.OnClickLis
     }
 
     private void initView() {
+        zoneSpinner = new ZoneSpinner(this, ZoneType.REWARDED);
+
         Button btnRequest = findViewById(R.id.btnRequest);
         Button btnShow = findViewById(R.id.btnShow);
         tvLog = findViewById(R.id.tvLog);
@@ -51,8 +55,9 @@ public class RewardActivity extends AppCompatActivity implements View.OnClickLis
     }
 
     private void requestAd() {
+        final String rewardedZone = zoneSpinner.selectedZone().id;
         Tapsell.requestAd(this,
-                BuildConfig.TAPSELL_REWARDED_VIDEO,
+                rewardedZone,
                 new TapsellAdRequestOptions(),
                 new TapsellAdRequestListener() {
 
@@ -60,7 +65,7 @@ public class RewardActivity extends AppCompatActivity implements View.OnClickLis
                     public void onAdAvailable(String adId) {
                         Log.d(TAG, "on ad AdAvailable");
                         RewardActivity.this.adId = adId;
-                        RewardActivity.this.zoneId = BuildConfig.TAPSELL_REWARDED_VIDEO;
+                        RewardActivity.this.zoneId = rewardedZone;
                         if (Tools.isActivityDestroyed(RewardActivity.this)) {
                             return;
                         }

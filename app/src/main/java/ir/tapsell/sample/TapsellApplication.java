@@ -2,6 +2,7 @@ package ir.tapsell.sample;
 
 import android.app.Application;
 
+import ir.tapsell.sample.utils.ConfigProvider;
 import ir.tapsell.sdk.Tapsell;
 
 public class TapsellApplication extends Application {
@@ -10,6 +11,6 @@ public class TapsellApplication extends Application {
     public void onCreate() {
         super.onCreate();
 
-        Tapsell.initialize(this, BuildConfig.TAPSELL_KEY);
+        Tapsell.initialize(this, ConfigProvider.getKey(this));
     }
 }

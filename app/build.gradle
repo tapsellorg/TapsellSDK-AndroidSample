@@ -22,19 +22,6 @@ android {
         targetSdkVersion 34
         versionCode 1
         versionName "1.0"
-
-        buildConfigField "String", "TAPSELL_KEY", "\"kttjtpmdehsmnhlkkrlfekisnfifqtdallotfeccaspodsnqspelhcinjjdbiqtmhaglsn\""
-        buildConfigField "String", "TAPSELL_INTERSTITIAL_BANNER", "\"5caae7c33a2e170001ef9392\""
-        buildConfigField "String", "TAPSELL_INTERSTITIAL_VIDEO", "\"5caaeffec1ed8b000149cedc\""
-        buildConfigField "String", "TAPSELL_REWARDED_VIDEO", "\"5caaf03dc1ed8b000149cedd\""
-        buildConfigField "String", "TAPSELL_NATIVE_VIDEO", "\"5caaf094c1ed8b000149cee0\""
-        buildConfigField "String", "TAPSELL_NATIVE_BANNER", "\"5caaf0aec1ed8b000149cee1\""
-        buildConfigField "String", "TAPSELL_STANDARD_BANNER", "\"5ca8aca83a2e170001ef0071\""
-        buildConfigField "String", "TAPSELL_VAST", "\"5cac31e2b4ace90001836d64\""
-    }
-
-    buildFeatures {
-        buildConfig true
     }
 
     lint {

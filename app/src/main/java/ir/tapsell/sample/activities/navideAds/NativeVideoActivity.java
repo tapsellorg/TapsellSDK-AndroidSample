@@ -9,9 +9,10 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import ir.tapsell.sample.BuildConfig;
 import ir.tapsell.sample.R;
+import ir.tapsell.sample.model.ZoneType;
 import ir.tapsell.sample.utils.Tools;
+import ir.tapsell.sample.utils.ZoneSpinner;
 import ir.tapsell.sdk.nativeads.TapsellNativeVideoAd;
 import ir.tapsell.sdk.nativeads.TapsellNativeVideoAdLoadListener;
 import ir.tapsell.sdk.nativeads.TapsellNativeVideoAdLoader;
@@ -22,6 +23,7 @@ public class NativeVideoActivity extends AppCompatActivity implements View.OnCli
     private final static String TAG = "NativeVideoActivity";
     private FrameLayout adContainer;
     private TextView tvLog;
+    private ZoneSpinner zoneSpinner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +34,8 @@ public class NativeVideoActivity extends AppCompatActivity implements View.OnCli
     }
 
     private void initView() {
+        zoneSpinner = new ZoneSpinner(this, ZoneType.NATIVE);
+
         Button btnRequest = findViewById(R.id.btnRequest);
         adContainer = findViewById(R.id.adContainer);
         tvLog = findViewById(R.id.tvLog);
@@ -51,7 +55,7 @@ public class NativeVideoActivity extends AppCompatActivity implements View.OnCli
                 .setFullscreenBtnEnabled(true)
                 .setMuteVideoBtnEnabled(false)
                 .setMuteVideo(false)
-                .loadAd(NativeVideoActivity.this, BuildConfig.TAPSELL_NATIVE_VIDEO, new TapsellNativeVideoAdLoadListener() {
+                .loadAd(NativeVideoActivity.this, zoneSpinner.selectedZone().id, new TapsellNativeVideoAdLoadListener() {
                     @Override
                     public void onNoNetwork() {
                         if (Tools.isActivityDestroyed(NativeVideoActivity.this)) {

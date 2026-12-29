@@ -5,15 +5,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.widget.AppCompatTextView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import ir.tapsell.sample.BuildConfig;
 import ir.tapsell.sample.R;
 import ir.tapsell.sample.enums.ListItemType;
 import ir.tapsell.sample.model.ItemList;
@@ -76,7 +75,7 @@ public class NativeBannerAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
     }
 
     public class ItemHolder extends RecyclerView.ViewHolder {
-        AppCompatTextView tvTitle;
+        TextView tvTitle;
 
         ItemHolder(View itemView) {
             super(itemView);
@@ -104,7 +103,7 @@ public class NativeBannerAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
             TapsellNativeBannerManager.bindAd(
                     context,
                     nativeBannerViewManager,
-                    BuildConfig.TAPSELL_NATIVE_BANNER,
+                    items.get(position).zoneId,
                     items.get(position).id);
         }
     }

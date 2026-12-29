@@ -6,8 +6,7 @@
     <string name="reward">Rewarded</string>
     <string name="vast">VAST</string>
     <string name="zone_types">Zone Types</string>
-    <string name="interstitial_banner">Request Interstitial Banner</string>
-    <string name="interstitial_video">Request Interstitial Video</string>
+    <string name="request_interstitial">Request Interstitial</string>
     <string name="show_ad">Show Ad</string>
     <string name="native_string">Native</string>
     <string name="native_banner_in_activity">Native Banner</string>

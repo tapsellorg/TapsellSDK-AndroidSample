@@ -8,9 +8,10 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import ir.tapsell.sample.BuildConfig;
 import ir.tapsell.sample.R;
+import ir.tapsell.sample.model.ZoneType;
 import ir.tapsell.sample.utils.Tools;
+import ir.tapsell.sample.utils.ZoneSpinner;
 import ir.tapsell.sdk.Tapsell;
 import ir.tapsell.sdk.TapsellAdRequestListener;
 import ir.tapsell.sdk.TapsellAdRequestOptions;
@@ -24,6 +25,7 @@ public class InterstitialActivity extends AppCompatActivity implements View.OnCl
     private TextView tvLog;
     private String adId;
     private String zoneId;
+    private ZoneSpinner zoneSpinner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,31 +35,28 @@ public class InterstitialActivity extends AppCompatActivity implements View.OnCl
     }
 
     private void initView() {
-        Button btnInterstitialBanner = findViewById(R.id.btnInterstitialBanner);
-        Button btnInterstitialVideo = findViewById(R.id.btnInterstitialVideo);
+        zoneSpinner = new ZoneSpinner(this, ZoneType.INTERSTITIAL);
+
+        Button btnRequest = findViewById(R.id.btnRequest);
 
         btnShowAd = findViewById(R.id.btnShowAd);
         tvLog = findViewById(R.id.tvLog);
 
-        btnInterstitialBanner.setOnClickListener(this);
-        btnInterstitialVideo.setOnClickListener(this);
-
+        btnRequest.setOnClickListener(this);
         btnShowAd.setOnClickListener(this);
     }
 
     @Override
     public void onClick(View v) {
         int id = v.getId();
-        if (id == R.id.btnInterstitialBanner) {
-            requestInterstitialBannerAd(BuildConfig.TAPSELL_INTERSTITIAL_BANNER);
-        } else if (id == R.id.btnInterstitialVideo) {
-            requestInterstitialBannerAd(BuildConfig.TAPSELL_INTERSTITIAL_VIDEO);
+        if (id == R.id.btnRequest) {
+            requestInterstitialAd(zoneSpinner.selectedZone().id);
         } else if (id == R.id.btnShowAd) {
             showAd();
         }
     }
 
-    private void requestInterstitialBannerAd(final String zoneId) {
+    private void requestInterstitialAd(final String zoneId) {
         Tapsell.requestAd(this,
                 zoneId,
                 new TapsellAdRequestOptions(),

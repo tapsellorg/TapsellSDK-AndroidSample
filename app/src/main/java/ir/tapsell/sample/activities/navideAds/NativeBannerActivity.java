@@ -9,9 +9,10 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import ir.tapsell.sample.BuildConfig;
 import ir.tapsell.sample.R;
+import ir.tapsell.sample.model.ZoneType;
 import ir.tapsell.sample.utils.Tools;
+import ir.tapsell.sample.utils.ZoneSpinner;
 import ir.tapsell.sdk.TapsellAdRequestListener;
 import ir.tapsell.sdk.nativeads.TapsellNativeBannerManager;
 import ir.tapsell.sdk.nativeads.TapsellNativeBannerViewManager;
@@ -22,7 +23,9 @@ public class NativeBannerActivity extends AppCompatActivity implements View.OnCl
     private Button btnShow;
     private TapsellNativeBannerViewManager nativeBannerViewManager;
     private String adId = null;
+    private String zoneId;
     private TextView tvLog;
+    private ZoneSpinner zoneSpinner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +35,8 @@ public class NativeBannerActivity extends AppCompatActivity implements View.OnCl
     }
 
     private void initView() {
+        zoneSpinner = new ZoneSpinner(this, ZoneType.NATIVE);
+
         FrameLayout adContainer = findViewById(R.id.adContainer);
         Button btnRequest = findViewById(R.id.btnRequest);
         btnShow = findViewById(R.id.btnShow);
@@ -39,7 +44,6 @@ public class NativeBannerActivity extends AppCompatActivity implements View.OnCl
 
         btnRequest.setOnClickListener(this);
         btnShow.setOnClickListener(this);
-        btnShow.setEnabled(false);
 
         nativeBannerViewManager = new TapsellNativeBannerManager.Builder()
                 .setParentView(adContainer)
@@ -58,7 +62,8 @@ public class NativeBannerActivity extends AppCompatActivity implements View.OnCl
     }
 
     private void requestNativeBannerAd() {
-        TapsellNativeBannerManager.getAd(this, BuildConfig.TAPSELL_NATIVE_BANNER,
+        final String zoneId = zoneSpinner.selectedZone().id;
+        TapsellNativeBannerManager.getAd(this, zoneId,
                 new TapsellAdRequestListener() {
                     @Override
                     public void onAdAvailable(String adId) {
@@ -70,6 +75,7 @@ public class NativeBannerActivity extends AppCompatActivity implements View.OnCl
 
                         tvLog.append("\nonAdAvailable");
                         NativeBannerActivity.this.adId = adId;
+                        NativeBannerActivity.this.zoneId = zoneId;
                         btnShow.setEnabled(true);
                     }
 
@@ -93,7 +99,7 @@ public class NativeBannerActivity extends AppCompatActivity implements View.OnCl
         TapsellNativeBannerManager.bindAd(
                 this,
                 nativeBannerViewManager,
-                BuildConfig.TAPSELL_NATIVE_BANNER,
+                zoneId,
                 adId);
 
         btnShow.setEnabled(false);

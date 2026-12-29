@@ -10,11 +10,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 
-import ir.tapsell.sample.BuildConfig;
 import ir.tapsell.sample.R;
 import ir.tapsell.sample.adapter.NativeBannerAdapter;
 import ir.tapsell.sample.enums.ListItemType;
 import ir.tapsell.sample.model.ItemList;
+import ir.tapsell.sample.model.ZoneType;
+import ir.tapsell.sample.utils.ZoneSpinner;
 import ir.tapsell.sdk.TapsellAdRequestListener;
 import ir.tapsell.sdk.nativeads.TapsellNativeBannerManager;
 
@@ -27,6 +28,7 @@ public class NativeBannerInListActivity extends AppCompatActivity {
     private boolean isLoading = false;
     private NativeBannerAdapter adapter;
     private RecyclerView rvItems;
+    private ZoneSpinner zoneSpinner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +39,8 @@ public class NativeBannerInListActivity extends AppCompatActivity {
     }
 
     private void initView() {
+        zoneSpinner = new ZoneSpinner(this, ZoneType.NATIVE);
+
         rvItems = findViewById(R.id.rvItems);
 
         initList();
@@ -96,11 +100,12 @@ public class NativeBannerInListActivity extends AppCompatActivity {
     }
 
     private void getNativeBannerAd() {
-        TapsellNativeBannerManager.getAd(this, BuildConfig.TAPSELL_NATIVE_BANNER,
+        final String zoneId = zoneSpinner.selectedZone().id;
+        TapsellNativeBannerManager.getAd(this, zoneId,
                 new TapsellAdRequestListener() {
                     @Override
                     public void onAdAvailable(String adId) {
-                        showAd(adId);
+                        showAd(zoneId, adId);
                         Log.d(TAG, "get ad success");
                     }
 
@@ -111,9 +116,10 @@ public class NativeBannerInListActivity extends AppCompatActivity {
                 });
     }
 
-    private void showAd(String adId) {
+    private void showAd(String zoneId, String adId) {
         ItemList item = new ItemList();
         item.id = adId;
+        item.zoneId = zoneId;
         item.listItemType = ListItemType.AD;
         items.add(item);
         adapter.updateItem(items);
