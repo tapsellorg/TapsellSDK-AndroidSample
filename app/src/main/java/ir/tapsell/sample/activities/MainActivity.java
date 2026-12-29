@@ -32,26 +32,17 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.btnInterstitial:
-                openActivity(InterstitialActivity.class);
-                break;
-
-            case R.id.btnNative:
-                openActivity(NativeActivity.class);
-                break;
-
-            case R.id.btnStandard:
-                openActivity(StandardActivity.class);
-                break;
-
-            case R.id.btnReward:
-                openActivity(RewardActivity.class);
-                break;
-
-            case R.id.btnVast:
-                openActivity(VastActivity.class);
-                break;
+        int id = v.getId();
+        if (id == R.id.btnInterstitial) {
+            openActivity(InterstitialActivity.class);
+        } else if (id == R.id.btnNative) {
+            openActivity(NativeActivity.class);
+        } else if (id == R.id.btnStandard) {
+            openActivity(StandardActivity.class);
+        } else if (id == R.id.btnReward) {
+            openActivity(RewardActivity.class);
+        } else if (id == R.id.btnVast) {
+            openActivity(VastActivity.class);
         }
     }
 

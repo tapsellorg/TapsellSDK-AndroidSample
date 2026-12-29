@@ -30,20 +30,13 @@ public class NativeActivity extends AppCompatActivity implements View.OnClickLis
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-
-            case R.id.btnNativeBannerInActivity:
-                openActivity(NativeBannerActivity.class);
-                break;
-
-            case R.id.btnNativeBannerInList:
-                openActivity(NativeBannerInListActivity.class);
-                break;
-
-            case R.id.btnNativeVideoInActivity:
-                openActivity(NativeVideoActivity.class);
-                break;
-
+        int id = v.getId();
+        if (id == R.id.btnNativeBannerInActivity) {
+            openActivity(NativeBannerActivity.class);
+        } else if (id == R.id.btnNativeBannerInList) {
+            openActivity(NativeBannerInListActivity.class);
+        } else if (id == R.id.btnNativeVideoInActivity) {
+            openActivity(NativeVideoActivity.class);
         }
     }
 

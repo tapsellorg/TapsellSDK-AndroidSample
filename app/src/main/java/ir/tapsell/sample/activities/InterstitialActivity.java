@@ -47,18 +47,13 @@ public class InterstitialActivity extends AppCompatActivity implements View.OnCl
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.btnInterstitialBanner:
-                requestInterstitialBannerAd(BuildConfig.TAPSELL_INTERSTITIAL_BANNER);
-                break;
-
-            case R.id.btnInterstitialVideo:
-                requestInterstitialBannerAd(BuildConfig.TAPSELL_INTERSTITIAL_VIDEO);
-                break;
-
-            case R.id.btnShowAd:
-                showAd();
-                break;
+        int id = v.getId();
+        if (id == R.id.btnInterstitialBanner) {
+            requestInterstitialBannerAd(BuildConfig.TAPSELL_INTERSTITIAL_BANNER);
+        } else if (id == R.id.btnInterstitialVideo) {
+            requestInterstitialBannerAd(BuildConfig.TAPSELL_INTERSTITIAL_VIDEO);
+        } else if (id == R.id.btnShowAd) {
+            showAd();
         }
     }
 

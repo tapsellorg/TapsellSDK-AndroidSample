@@ -49,14 +49,11 @@ public class NativeBannerActivity extends AppCompatActivity implements View.OnCl
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.btnRequest:
-                requestNativeBannerAd();
-                break;
-
-            case R.id.btnShow:
-                showAd();
-                break;
+        int id = v.getId();
+        if (id == R.id.btnRequest) {
+            requestNativeBannerAd();
+        } else if (id == R.id.btnShow) {
+            showAd();
         }
     }
 

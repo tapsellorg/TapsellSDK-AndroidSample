@@ -42,14 +42,11 @@ public class RewardActivity extends AppCompatActivity implements View.OnClickLis
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.btnRequest:
-                requestAd();
-                break;
-
-            case R.id.btnShow:
-                showAd();
-                break;
+        int id = v.getId();
+        if (id == R.id.btnRequest) {
+            requestAd();
+        } else if (id == R.id.btnShow) {
+            showAd();
         }
     }
 
