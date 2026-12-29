@@ -1,0 +1,42 @@
+name: Android Dynamic Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      TapsellJson:
+        description: 'tapsell.json content'
+        required: true
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Setup from JSON
+        env:
+          TAPSELL_JSON: ${{ github.event.inputs.TapsellJson }}
+        run: |
+          ASSETS_DIR="app/src/main/assets"
+          mkdir -p "$ASSETS_DIR"
+
+          printf '%s\n' "$TAPSELL_JSON" > "$ASSETS_DIR/tapsell.json"
+
+          echo "Wrote tapsell.json (zones: $(jq -e '.zones | length' "$ASSETS_DIR/tapsell.json"))"
+
+      - name: Build Debug APK
+        run: chmod +x ./gradlew && ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tapsell-sample-debug
+          path: app/build/outputs/apk/debug/*.apk
