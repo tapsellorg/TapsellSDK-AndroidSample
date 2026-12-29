@@ -1,4 +1,6 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 android {
     signingConfigs {
@@ -16,12 +18,10 @@ android {
     defaultConfig {
         applicationId "ir.tapsell.sample.android"
 
-        minSdkVersion 17
+        minSdkVersion 21
         targetSdkVersion 34
         versionCode 1
         versionName "1.0"
-
-        multiDexEnabled true
 
         buildConfigField "String", "TAPSELL_KEY", "\"kttjtpmdehsmnhlkkrlfekisnfifqtdallotfeccaspodsnqspelhcinjjdbiqtmhaglsn\""
         buildConfigField "String", "TAPSELL_INTERSTITIAL_BANNER", "\"5caae7c33a2e170001ef9392\""
@@ -33,7 +33,11 @@ android {
         buildConfigField "String", "TAPSELL_VAST", "\"5cac31e2b4ace90001836d64\""
     }
 
-    lintOptions {
+    buildFeatures {
+        buildConfig true
+    }
+
+    lint {
         checkReleaseBuilds false
     }
     buildTypes {
@@ -69,8 +73,6 @@ dependencies {
     implementation("androidx.media3:media3-ui:1.1.1")
     implementation("androidx.media3:media3-exoplayer:1.1.1")
     implementation 'com.google.ads.interactivemedia.v3:interactivemedia:3.31.0'
-
-    implementation 'androidx.multidex:multidex:2.0.1'
 
     constraints {
         implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0") {
